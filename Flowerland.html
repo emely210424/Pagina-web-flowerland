@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flowerland </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-primary: #FF1493; /* Rosa fuerte vibrante */
+            --color-secondary: #8A2BE2; /* Azul violeta para contraste */
+            --color-text-dark: #2C3E50; /* Azul oscuro casi negro */
+            --color-text-light: #ECF0F1; /* Gris claro */
+            --color-bg-light: #FDFEFE; /* Blanco casi puro */
+            --color-bg-dark: #34495E; /* Azul grisáceo oscuro */
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--color-bg-light);
+            color: var(--color-text-dark);
+            line-height: 1.6;
+            overflow-x: hidden; /* Evita scroll horizontal por animaciones */
+        }
+
+        /* LOGO */
+        .logo {
+            position: absolute;
+            top: 20px; /* Distancia desde la parte superior */
+            left: 20px; /* Distancia desde el lado derecho */
+            width: 250px; /* Tamaño del logo */
+            height: 250px;
+            z-index: 1000; /* Asegura que el logo esté por encima de otros elementos */
+        }
+        
+        /* Hero Section - Parallax */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1549488344-932d43343419?q=80&w=1974&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--color-text-light);
+            padding: 20px;
+            background-attachment: fixed; /* Efecto Parallax */
+        }
+
+        .hero h1 {
+            font-family: 'Lora', serif;
+            font-size: 5em;
+            margin: 0;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            animation: fadeInScale 1.5s ease-out forwards;
+        }
+
+        .hero p {
+            font-size: 1.8em;
+            margin-top: 15px;
+            animation: fadeIn 2s ease-out forwards;
+            animation-delay: 0.5s;
+        }
+
+        .cta-button {
+            background-color: var(--color-primary);
+            color: #fff;
+            padding: 18px 35px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-top: 30px;
+            transition: all 0.4s ease;
+            box-shadow: 0 8px 15px rgba(255, 20, 147, 0.4);
+            animation: bounceIn 1.5s ease-out forwards;
+            animation-delay: 1s;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 12px 20px rgba(138, 43, 226, 0.5);
+        }
+
+        /* General Section Styles */
+        section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: auto;
+            text-align: center;
+            opacity: 0; /* Para la animación de aparición */
+            transform: translateY(50px); /* Para la animación de aparición */
+            transition: opacity 1s ease-out, transform 1s ease-out;
+        }
+
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        h2 {
+            font-family: 'Lora', serif;
+            font-size: 3.5em;
+            color: var(--color-secondary);
+            margin-bottom: 40px;
+            position: relative;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+        }
+
+        h2::after {
+            content: '';
+            width: 100px;
+            height: 5px;
+            background-color: var(--color-primary);
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 5px;
+        }
+
+        .features-grid, .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-item, .gallery-item {
+            background-color: var(--color-bg-light);
+            padding: 35px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border: 1px solid rgba(138, 43, 226, 0.1);
+        }
+
+        .feature-item:hover, .gallery-item:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-item i {
+            font-size: 3.5em;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+            transition: color 0.3s ease;
+        }
+
+        .feature-item:hover i {
+            color: var(--color-secondary);
+        }
+
+        .feature-item h3 {
+            font-family: 'Lora', serif;
+            margin-top: 15px;
+            font-size: 1.7em;
+            color: var(--color-text-dark);
+        }
+        .feature-item p {
+            color: var(--color-text-dark);
+            font-weight: 300;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.03);
+        }
+
+        .gallery-item h3 {
+            font-family: 'Lora', serif;
+            font-size: 1.8em;
+            color: var(--color-secondary);
+            margin-bottom: 10px;
+        }
+
+        .gallery-item p {
+            color: var(--color-text-dark);
+            font-weight: 300;
+        }
+
+        /* Testimonials Section */
+        #testimonials {
+            background-color: var(--color-bg-dark);
+            color: var(--color-text-light);
+            padding: 100px 20px;
+            background-attachment: fixed; /* Parallax inverso si se usa imagen de fondo */
+            background-size: cover;
+            background-position: center;
+        }
+        #testimonials h2 {
+            color: var(--color-primary);
+        }
+        #testimonials h2::after {
+            background-color: var(--color-text-light);
+        }
+
+        .testimonial-card {
+            background-color: rgba(255, 255, 255, 0.1); /* Fondo semitransparente */
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            margin: auto;
+            font-style: italic;
+            position: relative;
+            backdrop-filter: blur(5px); /* Efecto de cristal esmerilado */
+        }
+
+        .testimonial-card p {
+            font-size: 1.3em;
+            color: var(--color-text-light);
+            margin-bottom: 30px;
+        }
+
+        .testimonial-card .author {
+            font-style: normal;
+            font-weight: 700;
+            margin-top: 20px;
+            color: var(--color-primary);
+            font-size: 1.1em;
+            letter-spacing: 1px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--color-text-dark);
+            color: var(--color-text-light);
+            text-align: center;
+            padding: 40px;
+        }
+
+
+        .social-icons {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+
+        }
+
+        .social-icons a {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            margin: 0;
+            transition: transform 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+        }
+
+        .social-icons img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 10px;
+        }
+
+        /* Keyframe Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInScale {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.1); opacity: 0; }
+            60% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 4em;
+            }
+            .hero p {
+                font-size: 1.5em;
+            }
+            h2 {
+                font-size: 2.8em;
+            }
+            .features-grid, .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            .feature-item, .gallery-item {
+                padding: 25px;
+            }
+            .testimonial-card {
+                padding: 30px;
+            }
+            .testimonial-card p {
+                font-size: 1.1em;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero {
+                height: 80vh;
+            }
+            .hero h1 {
+                font-size: 3em;
+            }
+            .hero p {
+                font-size: 1.1em;
+            }
+            .cta-button {
+                padding: 12px 25px;
+                font-size: 1.1em;
+            }
+            h2 {
+                font-size: 2.2em;
+            }
+            section {
+                padding: 60px 15px;
+            }
+            .features-grid, .gallery-grid {
+                gap: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2.5em;
+            }
+            .hero p {
+                font-size: 1em;
+            }
+            h2 {
+                font-size: 1.8em;
+            }
+            .feature-item h3 {
+                font-size: 1.4em;
+            }
+            .gallery-item h3 {
+                font-size: 1.5em;
+            }
+            .testimonial-card p {
+                font-size: 1em;
+            }
+            .social-icons a {
+                font-size: 1.5em;
+            }
+            #mensajes {
+                margin-top: 30px;
+                text-align: left;
+                padding: 20px;
+                border: 1px solid #ccc;
+                width: 80%;
+                margin: 30px auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <img src="IMAGEN/Logo.png" alt="Logo de Flowerland" class="logo">
+
+    <div class="hero">
+        <h1>Flowerland</h1>
+        <p>Florecer sin prisa, embellecer sin fin. Cada pétalo es un suspiro de belleza eterna.</p>
+        <div style="display: flex; gap: 20px;">
+            <a href="#features" class="cta-button">La Esencia de la Eternida</a>
+            <a href="#gallery" class="cta-button">Descubre la Magia Floral</a>
+        </div>
+    </div>
+    
+    <section id="features">
+        <h2>La Esencia de la Eternidad</h2>
+        <div class="features-grid">
+            <div class="feature-item">
+                <i class="fas fa-magic"></i>
+                <h3>Transformación Floral</h3>
+                <p>Aplicamos técnicas avanzadas para preservar la belleza natural de cada flor, convirtiéndolas en obras de arte perdurables.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-star-of-life"></i>
+                <h3>Impacto Duradero</h3>
+                <p>Regala emociones que no se marchitan. Nuestras flores son un símbolo de amor y aprecio que trasciende el tiempo.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fas fa-brush"></i>
+                <h3>Diseño Exclusivo</h3>
+                <p>Cada arreglo es una pieza única, diseñada con pasión y creatividad para complementar cualquier espacio o momento especial.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="gallery">
+        <h2>Nuestras Creaciones Únicas</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src=IMAGEN/Ramor.jpg alt="Arreglo de rosas rosadas eternas">
+                <h3>El Abrazo Rosa</h3>
+                <p>Rosas preservadas en tonos pastel, presentadas en un elegante domo de cristal.</p>
+            </div>
+            <div class="gallery-item">
+                <img src=IMAGEN/Personaje.jpg alt="Arreglo de rosas eternas personajes">
+                <h3>Ramos ensueños.</h3>
+                <p>Donde la fantasía florece en cada pétalo.</p>
+            </div>
+            <div class="gallery-item">
+                <img src="IMAGEN/RAMOM.jpeg" alt=" mixto de flores eternas vibrantes">
+                <h3>Explosión de Color</h3>
+                <p>Un vibrante bouquet de flores variadas, encapsulando la alegría y la vitalidad.</p>
+            </div>
+        </div>
+    </section>
+    
+    <section id="testimonials">
+        <h2>Flowerland</h2>
+        <div class="testimonial-card">
+            <p>"Nunca imaginé que unas flores pudieran conservar su encanto por tanto tiempo. El arreglo es simplemente espectacular y un recordatorio constante de ese día especial."</p>
+            <div class="author">- Flowerland , Lourdes, La Libertad</div>
+        </div>
+    </section>
+    
+    <section>
+        <textarea id="mensajeInput" placeholder="Escribe tu mensaje aquí..."></textarea><br>
+        <button onclick="enviarMensaje()">Enviar mensaje</button>
+        <div id="mensajes">
+            <h2>Mensajes:</h2>
+            <ul id="listaMensajes"></ul>
+        </div>
+        <br>
+        <button onclick="compartirWhatsApp()">Compartir en WhatsApp</button>
+    </section>
+    
+    <footer>
+        <p>&copy;@Flowerland. Todos los derechos reservados.</p>
+        <div class="social-icons">
+            <a href="https://www.instagram.com/flowerland_sv/" target="_blank"> 
+                <img src="IMAGEN/Instagram.gif">
+            </a>
+            <a href="https://www.facebook.com/profile.php?id=61579579053939" target="_blank"> 
+                <img src="IMAGEN/Facebook.gif">
+            </a>
+            <a href="https://wa.me/+503 7619 8891" target="_blank">
+                <img src="IMAGEN/WhatsApp.gif">
+            </a>
+        </div>
+    </footer>
+    
+    <script>
+        function enviarMensaje() {
+            const mensaje = document.getElementById("mensajeInput").value;
+            if (mensaje.trim() !== "") {
+                const listaMensajes = document.getElementById("listaMensajes");
+                const nuevoMensaje = document.createElement("li");
+                nuevoMensaje.textContent = mensaje;
+                listaMensajes.appendChild(nuevoMensaje);
+                document.getElementById("mensajeInput").value = "";
+            } else {
+                alert("Por favor, escribe un mensaje.");
+            }
+        }
+        function compartirWhatsApp() {
+            const mensaje = encodeURIComponent("¡Comenta si te guta la pagina! file:///C:/Users/emely/OneDrive/Desktop/Catalogo/Flowerland.html/")
+            const url = "https://wa.me/?text=" + mensaje;
+            window.open(url, "_blank");
+        }
+
+        // Smooth scroll para los enlaces de ancla
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Observer para animaciones al hacer scroll
+        const sections = document.querySelectorAll('section');
+        const observerOptions = {
+            root: null,
+            threshold: 0.1
+        };
+        const sectionObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        sections.forEach(section => {
+            sectionObserver.observe(section);
+        });
+
+        const fontAwesomeScript = document.createElement('script');
+        fontAwesomeScript.src = 'https://kit.fontawesome.com/a076d05399.js';
+        fontAwesomeScript.crossOrigin = 'anonymous';
+        document.head.appendChild(fontAwesomeScript);
+    </script>
+</body>
+</html>
